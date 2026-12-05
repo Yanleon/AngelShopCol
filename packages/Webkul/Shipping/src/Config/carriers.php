@@ -19,4 +19,12 @@ return [
         'default_rate' => '0',
         'class'        => 'Webkul\Shipping\Carriers\Free',
     ],
+
+    'contraentrega' => [
+        'code'        => 'contraentrega',
+        'title'       => 'Pago contra entrega',
+        'description' => 'Pagas el pedido y el envío al recibir.',
+        'active'      => false,
+        'class'       => 'Webkul\Shipping\Carriers\CityCashOnDelivery',
+    ],
 ];

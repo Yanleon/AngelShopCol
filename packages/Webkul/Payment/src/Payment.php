@@ -3,9 +3,15 @@
 namespace Webkul\Payment;
 
 use Illuminate\Support\Facades\Config;
+use Webkul\Shipping\Carriers\CityCashOnDelivery;
 
 class Payment
 {
+    /**
+     * Cash on delivery payment method code.
+     */
+    const CASH_ON_DELIVERY = 'cashondelivery';
+
     /**
      * Returns all supported payment methods
      *
@@ -50,6 +56,35 @@ class Payment
         });
 
         return $paymentMethods;
+    }
+
+    /**
+     * Payment methods offered at the store checkout for the given shipping method.
+     * Admin screens (transactions, admin orders) keep using getPaymentMethods(), unfiltered.
+     */
+    public function getCheckoutPaymentMethods(?string $shippingMethod): array
+    {
+        $paymentMethods = $this->getPaymentMethods();
+
+        if (! CityCashOnDelivery::isEnabled()) {
+            return $paymentMethods;
+        }
+
+        return self::filterForShippingMethod($paymentMethods, $shippingMethod);
+    }
+
+    /**
+     * Ties cash on delivery to the "Pago contra entrega" shipping method: with it, only cash on
+     * delivery is offered; with any other shipping method, cash on delivery is hidden.
+     */
+    public static function filterForShippingMethod(array $paymentMethods, ?string $shippingMethod): array
+    {
+        $isCodShipping = $shippingMethod === CityCashOnDelivery::METHOD_CODE;
+
+        return array_values(array_filter(
+            $paymentMethods,
+            fn ($paymentMethod) => ($paymentMethod['method'] === self::CASH_ON_DELIVERY) === $isCodShipping
+        ));
     }
 
     /**

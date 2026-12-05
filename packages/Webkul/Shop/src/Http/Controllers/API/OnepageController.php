@@ -81,7 +81,9 @@ class OnepageController extends APIController
 
         return new JsonResource([
             'redirect' => false,
-            'data'     => Payment::getSupportedPaymentMethods(),
+            'data'     => [
+                'payment_methods' => Payment::getCheckoutPaymentMethods(Cart::getCart()?->shipping_method),
+            ],
         ]);
     }
 
@@ -108,7 +110,9 @@ class OnepageController extends APIController
 
         Cart::collectTotals();
 
-        return response()->json(Payment::getSupportedPaymentMethods());
+        return response()->json([
+            'payment_methods' => Payment::getCheckoutPaymentMethods(Cart::getCart()->shipping_method),
+        ]);
     }
 
     /**
@@ -231,6 +235,14 @@ class OnepageController extends APIController
         }
 
         if (! $cart->payment) {
+            throw new \Exception(trans('shop::app.checkout.cart.specify-payment-method'));
+        }
+
+        // Cash on delivery payment only with "Pago contra entrega" shipping, and vice versa.
+        if (
+            \Webkul\Shipping\Carriers\CityCashOnDelivery::isEnabled()
+            && ! \Webkul\Payment\Payment::filterForShippingMethod([['method' => $cart->payment->method]], $cart->shipping_method)
+        ) {
             throw new \Exception(trans('shop::app.checkout.cart.specify-payment-method'));
         }
     }
