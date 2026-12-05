@@ -1610,9 +1610,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_1',
-                'title'         => 'Valor del envío para la ciudad 1',
+                'title'         => 'Valor del envío para la ciudad 1 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [
@@ -1624,9 +1623,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_2',
-                'title'         => 'Valor del envío para la ciudad 2',
+                'title'         => 'Valor del envío para la ciudad 2 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [
@@ -1638,9 +1636,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_3',
-                'title'         => 'Valor del envío para la ciudad 3',
+                'title'         => 'Valor del envío para la ciudad 3 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [
@@ -1652,9 +1649,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_4',
-                'title'         => 'Valor del envío para la ciudad 4',
+                'title'         => 'Valor del envío para la ciudad 4 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [
@@ -1666,9 +1662,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_5',
-                'title'         => 'Valor del envío para la ciudad 5',
+                'title'         => 'Valor del envío para la ciudad 5 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [
@@ -1680,9 +1675,8 @@ return [
                 'locale_based'  => false,
             ], [
                 'name'          => 'rate_6',
-                'title'         => 'Valor del envío para la ciudad 6',
+                'title'         => 'Valor del envío para la ciudad 6 (ejemplo: 8000)',
                 'type'          => 'text',
-                'validation'    => 'nullable|numeric|min:0',
                 'channel_based' => true,
                 'locale_based'  => false,
             ], [

@@ -98,6 +98,16 @@ it('normalizes how customers write the city', function () {
         ->and(CityCashOnDelivery::normalizeCity(null))->toBe('');
 });
 
+it('reads rates the way they are typed in Colombia', function () {
+    expect(CityCashOnDelivery::parseRate('8000'))->toBe(8000.0)
+        ->and(CityCashOnDelivery::parseRate('8.000'))->toBe(8000.0)
+        ->and(CityCashOnDelivery::parseRate('$ 12.000'))->toBe(12000.0)
+        ->and(CityCashOnDelivery::parseRate('12,000'))->toBe(12000.0)
+        ->and(CityCashOnDelivery::parseRate(''))->toBeNull()
+        ->and(CityCashOnDelivery::parseRate(null))->toBeNull()
+        ->and(CityCashOnDelivery::parseRate('gratis'))->toBeNull();
+});
+
 it('charges each configured city its own rate, matching city or state', function () {
     enableCodForBogotaAndSoacha();
 

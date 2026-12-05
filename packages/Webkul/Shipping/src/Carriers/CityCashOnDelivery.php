@@ -82,18 +82,29 @@ class CityCashOnDelivery extends AbstractShipping
         for ($slot = 1; $slot <= self::CITY_SLOTS; $slot++) {
             $configuredCity = self::normalizeCity($this->getConfigData('city_'.$slot));
 
-            $rate = $this->getConfigData('rate_'.$slot);
+            $rate = self::parseRate($this->getConfigData('rate_'.$slot));
 
             if (
                 $configuredCity !== ''
-                && is_numeric($rate)
+                && $rate !== null
                 && in_array($configuredCity, $candidates, true)
             ) {
-                return (float) $rate;
+                return $rate;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Pesos as typed in the admin: "8000", "8.000", "$ 8.000", "8,000" => 8000. Null if no digits.
+     * COP has no cents in practice, so dots and commas are read as thousands separators.
+     */
+    public static function parseRate($value): ?float
+    {
+        $digits = preg_replace('/\D+/', '', (string) $value);
+
+        return $digits === '' ? null : (float) $digits;
     }
 
     /**
